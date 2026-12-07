@@ -1,26 +1,97 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #121214;
+  --color-ink-3: #1a1a1d;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-paper: #f4f0e8;
+  --color-mute: #a1a1aa;
+  --color-gold: #e2b25c;
+  --color-gold-2: #f5d394;
+  --color-ember: #c9772f;
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --animate-marquee: marquee 40s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  color-scheme: dark;
 }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Títulos no estilo grotesco grande e limpo */
+.font-display {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+/* Lista aberta dos <select>: o navegador desenha em branco; força o tema escuro */
+select { color-scheme: dark; }
+select option,
+select optgroup {
+  background-color: var(--color-ink-2);
+  color: var(--color-paper);
+}
+select option:checked { background-color: var(--color-ink-3); color: var(--color-gold); }
+select option:disabled { color: var(--color-mute); }
+
+::selection { background: var(--color-gold); color: var(--color-ink); }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+.text-gold-gradient {
+  background: linear-gradient(100deg, var(--color-gold-2), var(--color-gold) 45%, var(--color-ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.glow {
+  background: radial-gradient(60% 60% at 50% 40%, rgb(226 178 92 / 0.18), transparent 70%);
+}
+
+.card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.015));
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
